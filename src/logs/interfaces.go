@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: Reply S.p.A. (https://www.reply.com/contents/Reply_Company_Information_it.pdf)
+//
+// SPDX-License-Identifier: Apache-2.0
+
 package logs
 
 type LogsManager interface {

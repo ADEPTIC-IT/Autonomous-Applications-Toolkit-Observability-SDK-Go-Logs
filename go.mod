@@ -1,6 +1,4 @@
-// License: Apache-2.0
-
-module gitlab.ipcei-cis.replynet.prv/architecture-team/ipcei-observability-sdk-go-logs
+module github.com/ADEPTIC-IT/Autonomous-Applications-Toolkit-Observability-SDK-Go-Logs
 
 go 1.25.0
 

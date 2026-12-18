@@ -1,6 +1,12 @@
+<!--
+SPDX-FileCopyrightText: Reply S.p.A. (https://www.reply.com/contents/Reply_Company_Information_it.pdf)
+
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Observability SDK - Go
 
-An OpenTelemetry SDK wrapper designed for IPCEI project.
+An OpenTelemetry SDK wrapper for structured logging with OTLP export.
 
 ## Features
 
@@ -14,160 +20,16 @@ An OpenTelemetry SDK wrapper designed for IPCEI project.
 ## LogsManager Interface - API Reference
 
 - `RecordLogInfo(msg, keyAndValues...)` - Log info level messages
-- `RecordLogWarn(msg, keyAndValues...)` - Log warning level messages  
+- `RecordLogWarn(msg, keyAndValues...)` - Log warning level messages
 - `RecordLogDebug(msg, keyAndValues...)` - Log debug level messages
 - `RecordLogError(msg, err, keyAndValues...)` - Log error level messages with error object
 - `Close()` - Gracefully shutdown the SDK
 
 ## Installation
 
-### Option A: Automated Setup [Gitlab PAT]
-
-#### 1. Generate Token
-Go to `https://gitlab.ipcei-cis.replyaws.prv/-/profile/personal_access_tokens`
-Create token with scopes: `read_api` and `read_repository`
-Copy the generated token (format: `glpat-xxxxxxxxxxxxxxxxxxxx`)
-
-#### 2. Run the automated script
-Use the automated configuration script available in the example repository: 
-**[go-sdk-logs-example](https://gitlab.ipcei-cis.replyaws.prv/architecture-team/ipcei-observability-sdk-go-logs)**
-
-Download and run the [`auth.sh`](https://gitlab.ipcei-cis.replyaws.prv/architecture-team/ipcei-observability-sdk-go-logs/blob/main/auth.sh) 
-
-The script will guide you through:
-- Git credential configuration
-- GOPRIVATE environment setup
-- SSL certificate configuration (if needed)
-- Authentication verification
-
-#### 3. Test
-in your main.go file
 ```bash
-import "gitlab.ipcei-cis.replyaws.prv/architecture-team/ipcei-observability-sdk-go-logs/logs"
+go get github.com/ADEPTIC-IT/Autonomous-Applications-Toolkit-Observability-SDK-Go-Logs@latest
 ```
-
-then tidy up and run your code
-```bash
-go get gitlab.ipcei-cis.replyaws.prv/architecture-team/ipcei-observability-sdk-go-logs@latest
-go run main.go
-```
----
-
-### Option B: Manual Setup [Gitlab PAT]
-
-#### 1. Generate Token
-- Go to `https://gitlab.ipcei-cis.replyaws.prv/-/profile/personal_access_tokens`
-- Create token with scopes: `read_api` and `read_repository`
-- Copy the generated token (format: `glpat-xxxxxxxxxxxxxxxxxxxx`)
-
-#### 2. Configure Git credentials
-USERNAME: n.surname (reply gitlab username) 
-PAT: gitlab personal access token
-```bash
-git config --global credential.helper store
-echo "https://USERNAME:PAT@gitlab.ipcei-cis.replyaws.prv" >> ~/.git-credentials
-chmod 600 ~/.git-credentials
-```
-
-#### 3. Setup Go environment
-```bash
-go env -w GOPRIVATE=gitlab.ipcei-cis.replyaws.prv
-go env -w GONOSUMDB=gitlab.ipcei-cis.replyaws.prv
-go env -w GONOPROXY=gitlab.ipcei-cis.replyaws.prv
-go env -w GOINSECURE=gitlab.ipcei-cis.replyaws.prv
-```
-
-#### 4. Test
-in your main.go file
-```bash
-import "gitlab.ipcei-cis.replyaws.prv/architecture-team/ipcei-observability-sdk-go-logs/logs"
-```
-
-then tidy up and run your code
-```bash
-go get gitlab.ipcei-cis.replyaws.prv/architecture-team/ipcei-observability-sdk-go-logs@latest
-go run main.go
-```
-
-#### Troubleshooting
-If you get SSL certificate errors (`SEC_E_UNTRUSTED_ROOT` or `x509: certificate signed by unknown authority`):
-```bash
-git config --global http."https://gitlab.ipcei-cis.replyaws.prv/".sslVerify false
-```
-If you previously configured SSH and want to switch to HTTPS, remove the SSH redirect:
-```bash
-git config --global --unset url."git@gitlab.ipcei-cis.replyaws.prv:".insteadOf
-```
-
----
-
-### Option C: Manual Setup [SSH]
-
-#### 1. SSH/GitLab Configuration
-Ensure your SSH key is added to GitLab, then configure SSH:
-```bash
-mkdir -p ~/.ssh
-chmod 700 ~/.ssh
-touch ~/.ssh/config
-chmod 600 ~/.ssh/config
-```
-
-Generate rsa SSH Key (if you don't have one)
-
-```bash
-# Generate RSA key without passphrase (recommended for automation)
-ssh-keygen -t rsa -b 4096 -C "gitlab-key" -f ~/.ssh/id_rsa_gitlab -N ""
-
-# Display the public key to copy and paste to GitLab
-cat ~/.ssh/id_rsa_gitlab.pub
-```
-
-Then upload the public key to GitLab:
-- Go to `https://gitlab.ipcei-cis.replyaws.prv/-/profile/keys`
-- Paste the entire public key 
-
-
-Test the connection:
-```bash
-ssh -T git@gitlab.ipcei-cis.replyaws.prv
-# Should show: "Welcome to GitLab, @your-username!"
-```
-
-
-Add to ~/.ssh/config:
-```bash
-Host gitlab.ipcei-cis.replyaws.prv
-  User your-username
-  IdentityFile ~/.ssh/id_rsa_gitlab
-```
-
-
-#### 2. Setup Go environment
-```bash
-go env -w GOPRIVATE=gitlab.ipcei-cis.replyaws.prv
-go env -w GONOSUMDB=gitlab.ipcei-cis.replyaws.prv
-go env -w GONOPROXY=gitlab.ipcei-cis.replyaws.prv
-go env -w GOINSECURE=gitlab.ipcei-cis.replyaws.prv
-```
-
-#### 3. Test
-in your main.go file
-```bash
-import "gitlab.ipcei-cis.replyaws.prv/architecture-team/ipcei-observability-sdk-go-logs/logs"
-```
-
-then tidy up and run your code
-```bash
-go get gitlab.ipcei-cis.replyaws.prv/architecture-team/ipcei-observability-sdk-go-logs@latest
-go run main.go
-```
-
-#### Troubleshooting
-If you gave any kind of error during import, and you're using SSH, remember to set SSH as preferred protocol:
-```bash
-git config --global url."git@gitlab.ipcei-cis.replyaws.prv:".insteadOf "https://gitlab.ipcei-cis.replyaws.prv/"
-```
-
 
 ## Quick Start
 
@@ -179,7 +41,7 @@ package main
 import (
 	"context"
 	"errors"
-	"gitlab.ipcei-cis.replyaws.prv/architecture-team/ipcei-observability-sdk-go-logs/logs"
+	"github.com/ADEPTIC-IT/Autonomous-Applications-Toolkit-Observability-SDK-Go-Logs/src/logs"
 	"time"
 )
 
@@ -415,7 +277,7 @@ The SDK allows you to configure resource-level attributes that are attached to a
 - **Fallback**: Auto-detected using `os.Hostname()`
 - **Description**: Identifies the pod name or hostname where the service is running
 
-**WithSite(site string)** - Set the site/cluster identifier  
+**WithSite(site string)** - Set the site/cluster identifier
 - **Fallback**: Uses `ServiceName`
 - **Description**: Identifies the physical/logical location or Kubernetes cluster name
 
@@ -424,7 +286,7 @@ The SDK allows you to configure resource-level attributes that are attached to a
 - **Description**: Identifies the cloud provider (aws, azure, gcp, on-premise, etc.)
 
 **WithApplication(application string)** - Set the application name
-- **Fallback**: Uses `ServiceName`  
+- **Fallback**: Uses `ServiceName`
 - **Description**: Application or service identifier
 
 **WithPriority(priority string)** - Set the log priority level

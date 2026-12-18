@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: Reply S.p.A. (https://www.reply.com/contents/Reply_Compa
 SPDX-License-Identifier: Apache-2.0
 -->
 
-# Observability SDK - Go
+# Observability SDK - Go (Logs)
 
 An OpenTelemetry SDK wrapper for structured logging with OTLP export.
 
